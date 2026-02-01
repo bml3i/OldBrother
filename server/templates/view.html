@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>监控实例: {{ instance_id }}</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; }
+        .header { display: flex; align-items: center; justify-content: space-between; }
+        .back-link { font-size: 1rem; }
+        .image-container { margin-top: 2rem; }
+        .latest-image { max-width: 100%; border: 1px solid #ddd; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .timestamp { color: #666; font-size: 1.1rem; margin-top: 0.5rem; display: block; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>监控实例: {{ instance_id }}</h1>
+        <a href="/" class="back-link">← 回到监控面板</a>
+    </div>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% else %}
+        {% if latest_image %}
+            <div class="image-container">
+                <span class="timestamp">时间: {{ latest_image.timestamp }}</span>
+                <img src="{{ latest_image.url }}" class="latest-image" alt="Latest capture">
+            </div>
+        {% else %}
+            <p>暂无监控实例. 等待上传...</p>
+        {% endif %}
+    {% endif %}
+</body>
+</html>

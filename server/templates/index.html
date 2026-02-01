@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>监控面板</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem; }
+        h1 { color: #333; }
+        ul { list-style-type: none; padding: 0; }
+        li { margin: 0.5rem 0; }
+        a { text-decoration: none; color: #007bff; font-size: 1.2rem; }
+        a:hover { text-decoration: underline; }
+        .empty { color: #888; }
+    </style>
+</head>
+<body>
+    <h1>监控面板</h1>
+    {% if instances %}
+        <ul>
+            {% for instance in instances %}
+                <li><a href="/view/{{ instance }}"> {{ instance }}</a></li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="empty">暂无监控实例. 等待上传...</p>
+    {% endif %}
+</body>
+</html>
